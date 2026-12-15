@@ -62,7 +62,7 @@ Le ZTNA ne remplace ni les permissions applicatives, ni les ACL réseau, ni les 
 | Virtualisation | VMware Workstation | Hébergement des machines virtuelles |
 | Annuaire et DNS | Windows Server 2022 | AD DS et DNS |
 | Serveur de fichiers | Windows Server 2022 | SMB, permissions NTFS et groupes AD |
-| Serveur applicatif | Ubuntu 26.01 | Intranet(Wiki.js) |
+| Serveur applicatif | Ubuntu 26.01 | Intranet (Wiki.js) |
 | Connecteur ZTNA | Debian 13 ou Ubuntu Server | Twingate Connector |
 | Microsegmentation | Windows Defender Firewall et nftables | Filtrage des communications entre serveurs |
 
