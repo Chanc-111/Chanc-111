@@ -1,87 +1,64 @@
-# Configuration Twingate — accès Zero Trust
+# Configuration Twingate
 
-## 1. Rôle de Twingate dans l’architecture
+## Intégration à l’architecture
 
-Twingate fournit le mécanisme d’accès distant et local aux ressources internes selon une logique Zero Trust. Il remplace, pour les accès utilisateurs couverts par ce projet, le modèle d’accès VPN traditionnel fondé sur l’entrée dans un réseau.
+Twingate assure l’accès aux ressources internes selon le principe du moindre privilège. Contrairement au VPN traditionnel, l’utilisateur n’accède pas à un segment réseau après authentification : seuls les services publiés dans Twingate et autorisés par une politique lui sont accessibles.
 
-Les ressources métier restent hébergées dans le SI local. Le plan de contrôle Twingate est hébergé par le fournisseur et accessible via Internet ; le connecteur Twingate est déployé dans l’environnement local, au plus près des ressources publiées.
+Le laboratoire utilise Twingate Starter. Le plan de contrôle est hébergé par Twingate, tandis que les ressources métier restent dans le SI local. Le Connector est installé dans une zone locale dédiée. Il est raccordé à l’architecture au travers du pare-feu Stormshield, comme représenté dans le schéma cible. Le pare-feu conserve le contrôle des flux réseau ; Twingate gère l’autorisation d’accès aux ressources publiées.
 
-Twingate ne remplace pas le pare-feu réseau, les permissions applicatives, les ACL ni les mécanismes de filtrage des hôtes. Ces contrôles restent nécessaires pour protéger les flux et les ressources.
+## Authentification
 
-## 2. Principe de fonctionnement
+L’authentification repose sur des comptes Microsoft. L’intégration directe à Active Directory local n’a pas été retenue dans ce laboratoire ; les comptes Microsoft permettent de disposer d’une identité utilisable par Twingate sans mettre en place de fédération avec l’AD.
 
-Le parcours d’accès repose sur les composants suivants :
+Les exigences de connexion visibles dans la console sont les suivantes :
+- authentification multifacteur (MFA) obligatoire ;
+- nouvelle authentification tous les 30 jours ;
+- respect des exigences de sécurité du terminal pour pouvoir se connecter.
 
-- **Twingate Client** : installé sur le terminal de l’utilisateur ; il permet de demander l’accès aux ressources publiées.
-- **Plan de contrôle Twingate** : applique les règles d’authentification et d’autorisation configurées pour l’organisation.
-- **Twingate Connector** : déployé dans le SI local ; il établit une connectivité sécurisée entre l’infrastructure interne et Twingate.
-- **Ressources publiées** : serveurs, applications ou services internes auxquels un utilisateur ou un groupe peut être autorisé à accéder.
+![Exigences de connexion Twingate](twingate_sign_in_requirements.png)
 
-Le connecteur initie ses communications vers l’infrastructure Twingate. Il n’est donc pas nécessaire d’exposer directement les ressources internes sur Internet. Une fois l’accès autorisé, le trafic applicatif est acheminé de manière chiffrée entre le client et le connecteur, directement lorsque cela est possible ou via un relais Twingate.
+## Sécurité des terminaux
 
-Le plan de contrôle intervient dans la décision d’accès ; il ne constitue pas le chemin de transit systématique du trafic applicatif.
+Les systèmes d’exploitation et les critères de sécurité sont définis dans Twingate. La configuration générale autorise Windows, macOS, Linux et iOS, tandis qu’Android est bloqué. Les versions minimales et les critères propres à chaque système sont indiqués dans la console.
 
-## 3. Contrôles d’accès configurés
+Les exigences configurées comprennent notamment :
+- **Windows** : verrouillage de l’écran, pare-feu et antivirus requis ; chiffrement du disque non requis.
+- **macOS** : verrouillage de l’écran, biométrie, chiffrement du disque et pare-feu requis.
+- **Linux** : chiffrement du disque et pare-feu requis.
+- **iOS** : verrouillage de l’écran et biométrie requis.
+- **Android** : système bloqué.
 
-La configuration Twingate du laboratoire s’articule autour de trois catégories de paramètres.
+![Systèmes d’exploitation approuvés et exigences associées](twingate_approved_os.png)
 
-### 3.1 Exigences de connexion — *Sign-in Requirements*
+Une politique de sécurité des terminaux nommée **Trusted Policy** est également définie au niveau des ressources. Elle utilise le mode *Custom*. Dans cette politique, iOS et Windows sont activés ; Linux et macOS ne le sont pas. Aucun *Trusted Profile* n’est défini dans la capture. La politique comporte deux exigences et est associée à deux ressources.
 
-Cette partie définit les conditions à satisfaire pour qu’un utilisateur puisse s’authentifier auprès de l’organisation Twingate.
+![Politique de sécurité des terminaux Trusted Policy](twingate_device_security_check.png)
 
-Elle doit être documentée en précisant les mécanismes réellement activés dans le laboratoire : fournisseur d’identité utilisé, méthode d’authentification, éventuelle authentification multifacteur et restrictions complémentaires.
+## Ressources publiées et politiques d’accès
 
+Deux ressources internes sont publiées dans Twingate. Elles appartiennent au réseau distant `On_prem_Network` :
 
-### 3.2 Sécurité du terminal — *Device Security*
-
-Les contrôles de sécurité du terminal permettent de conditionner l’accès à une ressource à la conformité de l’appareil utilisé.
-
-Les captures du projet présentent les paramètres relatifs aux systèmes d’exploitation autorisés et aux vérifications de sécurité des terminaux.
-
-Pour rendre ce contrôle vérifiable, préciser :
-- les systèmes d’exploitation acceptés ;
-- les contrôles de sécurité effectivement activés ;
-- le comportement attendu lorsqu’un terminal ne satisfait pas les exigences.
-
-
-
-### 3.3 Ressources et politiques — *Resources & Resource Policies*
-
-Les ressources publiées représentent les services internes accessibles via Twingate. Les politiques déterminent quels utilisateurs ou groupes peuvent accéder à ces ressources.
-
-La configuration doit être décrite ressource par ressource, sans publier d’informations sensibles :
-
-| Élément | Information à documenter |
+| Ressource | Adresse IP |
 |---|---|
-| Ressource | Nom fonctionnel ou nom anonymisé |
-| Cible | Type de service et port(s) nécessaires |
-| Utilisateurs autorisés | Utilisateur ou groupe concerné |
-| Politique | Règle d’accès associée |
-| Justification | Besoin métier ou technique justifiant l’accès |
+| Serveur applicatif | `192.168.20.35` |
+| Serveur de fichiers | `192.168.20.3` |
 
-L’objectif est de limiter les autorisations à la ressource nécessaire, plutôt que d’accorder un accès général au réseau interne.
+Les politiques d’accès sont appliquées aux ressources publiées. La politique **Trusted Policy** est notamment utilisée par ces deux ressources pour associer les exigences de sécurité du terminal à leur accès.
 
+![Ressources internes publiées dans Twingate](twingate_ressources.png)
 
-## 4. Déploiement du Connector
+Cette publication au niveau des services évite d’accorder un accès global au VLAN serveurs. Les autorisations applicatives et les permissions propres aux serveurs restent complémentaires aux règles Twingate.
 
-Le Twingate Connector est déployé dans le SI local. Il permet de rendre les ressources internes accessibles via le service ZTNA sans publier directement ces ressources sur Internet.
+## Connector et chemin d’accès
 
-Dans l’architecture du laboratoire, le connecteur constitue le point de liaison entre l’infrastructure locale et le service Twingate. Le pare-feu Stormshield conserve son rôle de filtrage réseau, notamment pour les communications inter-VLAN.
+Le Connector est hébergé dans une zone locale dédiée du SI. Le schéma d’architecture cible le représente raccordé au pare-feu Stormshield : les échanges entre le Connector et les zones internes sont donc soumis au filtrage réseau défini sur cet équipement.
 
+Le Connector établit la connectivité avec l’infrastructure Twingate depuis le réseau local. Les ressources internes ne sont pas directement exposées sur Internet. Après authentification et autorisation, le trafic vers une ressource publiée est acheminé de manière chiffrée entre le client Twingate et le Connector, directement lorsque cela est possible ou via un relais Twingate.
 
+Le plan de contrôle Twingate intervient dans l’authentification et la décision d’accès ; il ne constitue pas le chemin de transit systématique du trafic applicatif.
 
-Ne pas indiquer une implantation VLAN ou des règles de pare-feu qui ne correspondent pas à la configuration réellement déployée.
+## Validation
 
-## 5. Éléments de preuve
+La configuration est évaluée au travers des scénarios ZTNA-01 à ZTNA-05 du cahier de recette : accès d’un utilisateur autorisé, refus d’un utilisateur non autorisé, prise en compte de la conformité du terminal et blocage des chemins d’accès directs qui contourneraient Twingate.
 
-Les captures d’écran associées à cette documentation sont conservées dans le dossier `twingate/` :
-
-- `twingate_sign_in_requirements.png`
-- `twingate_approved_os.png`
-- `twingate_device_security_check.png`
-- `twingate_ressources.png`
-
-Elles illustrent les écrans de configuration correspondants. Les valeurs exactes doivent être reprises depuis la console et les captures avant de considérer les champs « À compléter » comme renseignés.
-
----
-
+Les résultats et les preuves d’exécution sont présentés séparément dans le cahier de recette. Les captures de cette documentation attestent des paramètres visibles dans la console ; elles ne suffisent pas, à elles seules, à démontrer la réussite des tests.
