@@ -7,8 +7,7 @@ Ce dossier regroupe les résultats de validation de l’architecture Zero Trust 
 | ID | Test | Résultat | Preuve |
 |---|---|---|---|
 | ZTNA-01 | Accès au serveur applicatif par un utilisateur autorisé | **Réussi** | Application accessible sur `192.168.20.35:3000/login` avec le compte Twingate `testcolabchanc@outlook.fr`. |
-| ZTNA-02 | Accès au serveur de fichiers par un utilisateur non autorisé | **Réussi** | Avec le même compte Twingate, seul le serveur applicatif apparaît dans les ressources disponibles. L’accès à `\\\\192.168.20.3` depuis l’Explorateur Windows échoue. |
-| ZTNA-03 | Accès depuis un terminal conforme | À réaliser | — |
+| ZTNA-02 | Accès au serveur de fichiers par un utilisateur non autorisé | **Réussi** | Avec le compte Twingate utilisé, seul le serveur applicatif apparaît dans les ressources disponibles. L’accès à `\\\\192.168.20.3` depuis l’Explorateur Windows échoue. |
 | ZTNA-04 | Refus d’accès depuis un terminal non conforme | À réaliser | — |
 | ZTNA-05 | Blocage de l’accès direct à une ressource sans passer par Twingate | À réaliser | — |
 
