@@ -30,9 +30,10 @@ Chaque dossier contient la présentation du projet, sa documentation et ses sch�
 
 | Domaine | Technologies |
 |---|---|
-| Réseau & sécurité | Stormshield, FortiGate, OPNsense, VPN, VLAN |
-| Systèmes | Windows Server, Active Directory, Debian, Linux |
-| Identité & accès | AD DS, IAM, 802.1X, EAP-TLS |
+| Réseau & sécurité | Stormshield, FortiGate, OPNsense, ExtremeXOS, VPN, VLAN |
+| Accès distant & Zero Trust | Twingate (ZTNA), politiques d'accès, contrôle des terminaux |
+| Systèmes & annuaires | Windows Server, Active Directory (AD DS), Debian, Ubuntu, Linux |
+| Gestion des terminaux & applications | Microsoft Intune (MDM/MAM – projet à venir) |
 | Supervision & détection | Zabbix, Wazuh, Suricata |
 | Virtualisation & laboratoire | Proxmox, EVE-NG, VMware |
 | Automatisation | Python, PowerShell, Bash |
