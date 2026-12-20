@@ -30,7 +30,7 @@ Chaque dossier contient la présentation du projet, sa documentation et ses sch�
 
 | Domaine | Technologies |
 |---|---|
-| Réseau & sécurité | Stormshield, FortiGate, OPNsense, ExtremeXOS, VPN, VLAN |
+| Réseau & sécurité | Stormshield, FortiGate, OPNsense, ExtremeOS, VPN, VLAN |
 | Accès distant & Zero Trust | Twingate (ZTNA), politiques d'accès, contrôle des terminaux |
 | Systèmes & annuaires | Windows Server, Active Directory (AD DS), Debian, Ubuntu, Linux |
 | Gestion des terminaux & applications | Microsoft Intune (MDM/MAM – projet à venir) |
