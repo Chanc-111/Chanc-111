@@ -37,7 +37,7 @@ Elle doit être documentée en précisant les mécanismes réellement activés d
 - MFA exigée : oui / non
 - Autres exigences activées :
 
-> Ne pas déduire qu’une exigence est activée simplement parce qu’elle est disponible dans l’interface.
+
 
 ### 3.2 Sécurité du terminal — *Device Security*
 
