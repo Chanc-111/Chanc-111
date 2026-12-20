@@ -88,6 +88,4 @@ La première campagne porte sur trois contrôles complémentaires : l'identité 
 
 ## 📌 Avancement
 
-L’architecture existante a été mise en place et sert de base de référence au projet. L’architecture cible est actuellement en cours de mise en œuvre. Les configurations et résultats seront documentés au fur et à mesure de l’avancement ; les éléments qui n’ont pas encore été déployés ou testés seront explicitement identifiés comme tels.
-
-
+Le laboratoire Zero Trust est terminé. L’architecture cible a été déployée dans l’environnement de lab, les règles d’accès Twingate ont été configurées et les quatre scénarios de test ont été exécutés avec succès. Les schémas, configurations et résultats des tests sont documentés dans ce dépôt.
