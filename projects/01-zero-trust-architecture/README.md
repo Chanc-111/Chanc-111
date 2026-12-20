@@ -82,11 +82,8 @@ La première campagne porte sur trois contrôles complémentaires : l'identité 
 |---|---|---|
 | ZTNA-01 | Un utilisateur authentifié et autorisé tente d'accéder à une ressource qui lui est attribuée | Accès accordé |
 | ZTNA-02 | Un utilisateur authentifié, mais non autorisé à accéder à cette ressource, tente une connexion | Accès refusé |
-| ZTNA-03 | Un utilisateur autorisé se connecte depuis un terminal conforme aux critères de sécurité définis | Accès accordé |
-| ZTNA-04 | Le même utilisateur tente d'accéder à la ressource depuis un terminal qui ne respecte pas au moins un critère de sécurité | Accès refusé |
-| ZTNA-05 | Depuis un poste du réseau local, un utilisateur tente de joindre directement une ressource (IP/nom et port du service), sans passer par le client ZTNA | Connexion directe bloquée ; l'accès à la ressource reste possible uniquement via le chemin ZTNA autorisé |
-
-
+| ZTNA-03 | Un utilisateur autorisé tente d'accéder à la ressource depuis un terminal qui ne respecte pas au moins un critère de sécurité | Accès refusé |
+| ZTNA-04 | Depuis un poste du réseau local, un utilisateur tente de joindre directement une ressource (IP/nom et port du service), sans passer par le client ZTNA | Connexion directe bloquée ; l'accès à la ressource reste possible uniquement via le chemin ZTNA autorisé |
 
 
 ## 📌 Avancement
