@@ -30,10 +30,10 @@ Chaque dossier contient la présentation du projet, sa documentation et ses sch�
 
 | Domaine | Technologies |
 |---|---|
-| Sécurité réseau & pare-feu | Stormshield, FortiGate, OPNsense, VPN IPsec/SSL, WireGuard, filtrage Web, inspection HTTPS |
-| Réseau & segmentation | ExtremeXOS, Alcatel OmniSwitch, Allied Telesis, Cisco, VLAN, 802.1X, SD-WAN (Wanup) |
+| Sécurité réseau & pare-feu | Stormshield, FortiGate, OPNsense, VPN IPsec/SSL, WireGuard|
+| Réseau & segmentation | ExtremeOS, Alcatel OmniSwitch, Allied Telesis, Cisco, VLAN, 802.1X, SD-WAN (Wanup) |
 | Accès distant, bastion & contrôle d'accès | Twingate (ZTNA), Apache Guacamole, MFA, NPS, FreeRADIUS |
-| Systèmes & annuaires | Windows Server, Active Directory (AD DS), Windows, Linux, Debian, Ubuntu |
+| Systèmes & annuaires | Windows, Active Directory (AD DS),  Linux |
 | Protection, détection & supervision | ESET Protect (EPP/EDR), Wazuh (XDR/SIEM), QRadar (SIEM), Suricata (IDS/IPS), Zabbix |
 | Virtualisation & conteneurisation | VMware, Proxmox VE, EVE-NG, Docker, LXC |
 | Gestion des terminaux & applications | Microsoft Intune (MDM/MAM – projet à venir) |
