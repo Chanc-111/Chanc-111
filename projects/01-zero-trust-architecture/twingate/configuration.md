@@ -36,7 +36,7 @@ J’ai également créé une politique de sécurité des terminaux appelée **Tr
 
 ## Ressources publiées et groupes d’accès
 
-J’ai publié deux ressources internes dans Twingate. Elles appartiennent au réseau distant `On_prem_Network` :
+J’ai publié deux ressources internes dans mon réseau distant Twingate nommé `On_prem_Network` :
 
 | Ressource | Adresse IP |
 |---|---|
