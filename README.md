@@ -23,7 +23,7 @@ Chaque dossier contient la présentation du projet, sa documentation et ses sch�
 
 | # | Projet | Description | Statut |
 |---|---|---|---|
-| 01 | 🛡️ [**Architecture Zero Trust**](./projects/01-zero-trust-architecture/README.md) | Conception et mise en œuvre progressive d'une architecture ZTNA, du moindre privilège et de la microsegmentation dans un SI local. | 🟡 En cours |
+| 01 | 🛡️ [**Architecture Zero Trust**](./projects/01-zero-trust-architecture/README.md) | Conception et mise en œuvre d'un laboratoire Zero Trust : accès ZTNA, contrôle des terminaux et segmentation réseau dans un SI local. | 🟢 Terminé |
 
 ## 🧰 Environnement technique
 
