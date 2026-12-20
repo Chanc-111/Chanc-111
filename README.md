@@ -30,13 +30,14 @@ Chaque dossier contient la présentation du projet, sa documentation et ses sch�
 
 | Domaine | Technologies |
 |---|---|
-| Réseau & sécurité | Stormshield, FortiGate, OPNsense, ExtremeOS, VPN, VLAN |
-| Accès distant & Zero Trust | Twingate (ZTNA), politiques d'accès, contrôle des terminaux |
-| Systèmes & annuaires | Windows Server, Active Directory (AD DS), Debian, Ubuntu, Linux |
+| Sécurité réseau & pare-feu | Stormshield, FortiGate, OPNsense, VPN IPsec/SSL, WireGuard, filtrage Web, inspection HTTPS |
+| Réseau & segmentation | ExtremeXOS, Alcatel OmniSwitch, Allied Telesis, Cisco, VLAN, 802.1X, SD-WAN (Wanup) |
+| Accès distant, bastion & contrôle d'accès | Twingate (ZTNA), Apache Guacamole, MFA, NPS, FreeRADIUS |
+| Systèmes & annuaires | Windows Server, Active Directory (AD DS), Windows, Linux, Debian, Ubuntu |
+| Protection, détection & supervision | ESET Protect (EPP/EDR), Wazuh (XDR/SIEM), QRadar (SIEM), Suricata (IDS/IPS), Zabbix |
+| Virtualisation & conteneurisation | VMware, Proxmox VE, EVE-NG, Docker, LXC |
 | Gestion des terminaux & applications | Microsoft Intune (MDM/MAM – projet à venir) |
-| Supervision & détection | Zabbix, Wazuh, Suricata |
-| Virtualisation & laboratoire | Proxmox, EVE-NG, VMware |
-| Automatisation | Python, PowerShell, Bash |
+| Automatisation & infrastructure as code | Python, PowerShell, Bash, Ansible |
 
 ## 🧠 Ma démarche
 
