@@ -56,7 +56,6 @@ Le ZTNA ne remplace ni les permissions applicatives, ni les ACL réseau, ni les 
 | Fonction | Technologie | Rôle |
 |---|---|---|
 | Accès Zero Trust | Twingate Starter | Contrôle des accès aux ressources internes |
-| Bastion d'administration | Apache Guacamole | Centralisation des accès distants aux systèmes d'administration *(expérience professionnelle)* |
 | Pare-feu réseau principal | Stormshield SNS EVA | Filtrage inter-VLAN |
 | Pare-feu complémentaire | FortiGate-VM | Expérimentations ciblées et comparaison |
 | Émulation réseau | EVE-NG | Construction de la topologie |
