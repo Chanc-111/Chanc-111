@@ -31,13 +31,6 @@ Cette partie définit les conditions à satisfaire pour qu’un utilisateur puis
 
 Elle doit être documentée en précisant les mécanismes réellement activés dans le laboratoire : fournisseur d’identité utilisé, méthode d’authentification, éventuelle authentification multifacteur et restrictions complémentaires.
 
-**À renseigner à partir de la configuration effective :**
-- Fournisseur d’identité :
-- Méthode d’authentification :
-- MFA exigée : oui / non
-- Autres exigences activées :
-
-
 
 ### 3.2 Sécurité du terminal — *Device Security*
 
@@ -50,7 +43,7 @@ Pour rendre ce contrôle vérifiable, préciser :
 - les contrôles de sécurité effectivement activés ;
 - le comportement attendu lorsqu’un terminal ne satisfait pas les exigences.
 
-**Résultat attendu dans le cahier de recette :** un utilisateur autorisé depuis un terminal conforme peut accéder à la ressource ; depuis un terminal non conforme, l’accès doit être refusé lorsque la règle de posture concernée est applicable.
+
 
 ### 3.3 Ressources et politiques — *Resources & Resource Policies*
 
@@ -68,11 +61,6 @@ La configuration doit être décrite ressource par ressource, sans publier d’i
 
 L’objectif est de limiter les autorisations à la ressource nécessaire, plutôt que d’accorder un accès général au réseau interne.
 
-**À compléter avec les valeurs réellement présentes dans la console :**
-- Ressources publiées :
-- Groupes ou utilisateurs autorisés :
-- Ports et protocoles nécessaires :
-- Politiques associées :
 
 ## 4. Déploiement du Connector
 
@@ -80,30 +68,11 @@ Le Twingate Connector est déployé dans le SI local. Il permet de rendre les re
 
 Dans l’architecture du laboratoire, le connecteur constitue le point de liaison entre l’infrastructure locale et le service Twingate. Le pare-feu Stormshield conserve son rôle de filtrage réseau, notamment pour les communications inter-VLAN.
 
-**Informations de déploiement à compléter :**
-- Système hébergeant le connecteur :
-- Réseau / VLAN d’implantation :
-- Ressources internes desservies :
-- État du connecteur dans la console :
-- Flux réseau sortants nécessaires :
+
 
 Ne pas indiquer une implantation VLAN ou des règles de pare-feu qui ne correspondent pas à la configuration réellement déployée.
 
-## 5. Vérifications et lien avec le cahier de recette
-
-Les contrôles Twingate doivent être validés par des tests, et non uniquement par des captures de configuration.
-
-| Test | Contrôle associé | Résultat attendu |
-|---|---|---|
-| ZTNA-01 | Utilisateur autorisé et ressource attribuée | Accès accordé |
-| ZTNA-02 | Utilisateur authentifié mais non autorisé | Accès refusé |
-| ZTNA-03 | Terminal conforme | Accès accordé |
-| ZTNA-04 | Terminal non conforme | Accès refusé |
-| ZTNA-05 | Tentative d’accès direct sans client / chemin ZTNA | Connexion directe bloquée |
-
-Les résultats observés, les verdicts et les preuves correspondantes sont à consigner dans le cahier de recette. La présente documentation décrit les mécanismes et les paramètres ; elle ne prétend pas que les tests sont réussis tant que leur exécution n’a pas été enregistrée.
-
-## 6. Éléments de preuve
+## 5. Éléments de preuve
 
 Les captures d’écran associées à cette documentation sont conservées dans le dossier `twingate/` :
 
@@ -116,4 +85,3 @@ Elles illustrent les écrans de configuration correspondants. Les valeurs exacte
 
 ---
 
-**Périmètre :** documentation du laboratoire Zero Trust. Les paramètres non confirmés sont volontairement laissés à compléter afin de ne pas présenter comme activée une option qui ne le serait pas.
