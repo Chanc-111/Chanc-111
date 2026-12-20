@@ -43,11 +43,18 @@ Deux ressources internes sont publiées dans Twingate. Elles appartiennent au r�
 | Serveur applicatif | `192.168.20.35` |
 | Serveur de fichiers | `192.168.20.3` |
 
-Les politiques d’accès sont appliquées aux ressources publiées. La politique **Trusted Policy** est notamment utilisée par ces deux ressources pour associer les exigences de sécurité du terminal à leur accès.
+Les accès sont organisés au moyen de deux groupes manuels, chacun associé à une ressource :
+
+| Groupe Twingate | Ressource associée |
+|---|---|
+| `Accès_Serveur_Applicatif` | Serveur applicatif |
+| `Accès_Serveur_de_fichiers` | Serveur de fichiers |
+
+Cette séparation permet d'attribuer les droits indépendamment pour chaque service, sans accorder un accès global au VLAN serveurs. La politique **Trusted Policy** est utilisée par les deux ressources afin de prendre en compte les exigences de sécurité du terminal.
 
 ![Ressources internes publiées dans Twingate](twingate_ressources.png)
 
-Cette publication au niveau des services évite d’accorder un accès global au VLAN serveurs. Les autorisations applicatives et les permissions propres aux serveurs restent complémentaires aux règles Twingate.
+Les permissions applicatives et les droits propres aux serveurs restent complémentaires aux règles Twingate.
 
 ## Connector et chemin d’accès
 
