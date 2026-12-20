@@ -56,13 +56,14 @@ Le ZTNA ne remplace ni les permissions applicatives, ni les ACL réseau, ni les 
 | Fonction | Technologie | Rôle |
 |---|---|---|
 | Accès Zero Trust | Twingate Starter | Contrôle des accès aux ressources internes |
+| Bastion d'administration | Apache Guacamole | Centralisation des accès distants aux systèmes d'administration *(expérience professionnelle)* |
 | Pare-feu réseau principal | Stormshield SNS EVA | Filtrage inter-VLAN |
 | Pare-feu complémentaire | FortiGate-VM | Expérimentations ciblées et comparaison |
 | Émulation réseau | EVE-NG | Construction de la topologie |
 | Virtualisation | VMware Workstation | Hébergement des machines virtuelles |
 | Annuaire et DNS | Windows Server 2022 | AD DS et DNS |
 | Serveur de fichiers | Windows Server 2022 | SMB, permissions NTFS et groupes AD |
-| Serveur applicatif | Ubuntu 26.04.01 | (Wiki.js) |
+| Serveur applicatif | Ubuntu 26.04.01 | Wiki.js |
 | Connecteur ZTNA | Debian 13 ou Ubuntu Server | Twingate Connector |
 | Microsegmentation | Windows Defender Firewall et nftables | Filtrage des communications entre serveurs |
 
