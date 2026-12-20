@@ -52,6 +52,17 @@ Pour gérer les habilitations, j’ai créé deux groupes de type **Manual**, ch
 
 J’ai séparé les accès de cette manière afin de pouvoir attribuer les droits sur le serveur applicatif indépendamment de ceux du serveur de fichiers.
 
+Les membres des groupes sont répartis selon les besoins d’accès suivants :
+
+| Utilisateur | Groupe Twingate | Serveur applicatif | Serveur de fichiers |
+|---|---|---|---|
+| `test_co` | `Accès_Serveur_Applicatif` | Autorisé | Non autorisé |
+| `testit` | `Accès_Serveur_de_fichiers` | Non autorisé | Autorisé |
+| `testrh` | `Accès_Serveur_de_fichiers` | Non autorisé | Autorisé |
+| `testre` | `Accès_Serveur_de_fichiers` | Non autorisé | Autorisé |
+
+Cette répartition permet de vérifier que l’accès est accordé ressource par ressource, en fonction de l’appartenance au groupe correspondant. Ainsi, `test_co` peut accéder au serveur applicatif, mais pas au serveur de fichiers. À l’inverse, `testit`, `testrh` et `testre` peuvent accéder au serveur de fichiers, mais pas au serveur applicatif.
+
 ![Ressources internes publiées dans Twingate](twingate_ressources.png)
 
 ## Connector et chemin d’accès
