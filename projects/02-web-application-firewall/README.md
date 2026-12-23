@@ -98,27 +98,16 @@ Le port applicatif et les règles exactes seront confirmés pendant la mise en �
 
 La validation sera menée progressivement : observation du fonctionnement de l'application, activation du WAF en mode détection, analyse des événements, ajustement des règles, puis passage en mode blocage. Les tests offensifs seront limités à l'application du laboratoire.
 
-## 📦 Livrables
+## 🧩 Règles WAF
 
-### Livrables de conception
-- Note de cadrage : contexte, objectifs, périmètre, hypothèses et contraintes.
-- Schéma de l'architecture existante.
-- Schéma de l'architecture cible.
-- Plan d'adressage et matrice des flux.
-- Politique de filtrage attendue sur le Stormshield.
+Cette section sera complétée au fur et à mesure de la configuration de ModSecurity et de l'OWASP CRS.
 
-### Livrables de réalisation
-- VM WAF configurée avec NGINX, ModSecurity v3 et OWASP CRS.
-- VM applicative avec Juice Shop déployé sous Docker.
-- Configurations NGINX, ModSecurity et CRS documentées.
-- Règles et éventuelles exclusions CRS justifiées.
-- Journaux d'événements WAF et éléments de preuve des tests.
+| Référence | Règle / protection | Source | Mode | Ajustement / justification |
+|---|---|---|---|---|
+| WAF-R01 | À définir | OWASP CRS / règle personnalisée | Détection puis blocage | À documenter |
+| WAF-R02 | À définir | OWASP CRS / règle personnalisée | Détection puis blocage | À documenter |
 
-### Livrables de validation et d'exploitation
-- Cahier de recette complété avec résultats et preuves.
-- Rapport de validation et analyse des faux positifs.
-- Guide d'installation, de configuration et d'exploitation.
-- Limites identifiées et pistes d'amélioration.
+Pour chaque règle ajoutée ou modifiée, documenter son identifiant, le type de menace couvert, le comportement observé, les éventuelles exclusions et le motif de l'ajustement. Les identifiants et paramètres réels seront renseignés après déploiement et validation ; aucune règle n'est considérée comme déjà configurée à ce stade.
 
 ## ⚠️ Hors périmètre
 
