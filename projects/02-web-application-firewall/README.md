@@ -86,15 +86,6 @@ La passerelle du serveur Juice Shop reste celle déjà configurée pour le VLAN 
 
 La validation sera menée progressivement : observation du fonctionnement de l'application, activation du WAF en mode détection, analyse des événements, ajustement des règles, puis passage en mode blocage. Les tests offensifs seront limités à l'application du laboratoire.
 
-## 🧩 Règles WAF
-
-Cette section servira à documenter les règles ModSecurity et OWASP CRS effectivement activées, ajoutées ou ajustées au cours du projet.
-
-| ID de règle | Menace / comportement couvert | Source | Action | Configuration / ajustement |
-|---|---|---|---|---|
-| À renseigner | À renseigner | OWASP CRS / règle personnalisée | Détection / blocage | À renseigner |
-
-Pour chaque règle documentée, préciser son identifiant réel, le comportement détecté, l'action appliquée et, le cas échéant, les exclusions ou ajustements réalisés.
 
 ## 📌 Avancement
 
