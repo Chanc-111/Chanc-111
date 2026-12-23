@@ -88,22 +88,13 @@ La validation sera menée progressivement : observation du fonctionnement de l'a
 
 ## 🧩 Règles WAF
 
-Cette section sera complétée au fur et à mesure de la configuration de ModSecurity et de l'OWASP CRS.
+Cette section servira à documenter les règles ModSecurity et OWASP CRS effectivement activées, ajoutées ou ajustées au cours du projet.
 
-| Référence | Règle / protection | Source | Mode | Ajustement / justification |
+| ID de règle | Menace / comportement couvert | Source | Action | Configuration / ajustement |
 |---|---|---|---|---|
-| WAF-R01 | À définir | OWASP CRS / règle personnalisée | Détection puis blocage | À documenter |
-| WAF-R02 | À définir | OWASP CRS / règle personnalisée | Détection puis blocage | À documenter |
+| À renseigner | À renseigner | OWASP CRS / règle personnalisée | Détection / blocage | À renseigner |
 
-Pour chaque règle ajoutée ou modifiée, documenter son identifiant, le type de menace couvert, le comportement observé, les éventuelles exclusions et le motif de l'ajustement. Les identifiants et paramètres réels seront renseignés après déploiement et validation ; aucune règle n'est considérée comme déjà configurée à ce stade.
-
-## ⚠️ Hors périmètre
-
-- Développement ou correction du code source de Juice Shop.
-- Protection de plusieurs applications.
-- Déploiement d'un SIEM ou d'une plateforme SOC.
-- Haute disponibilité et clustering du WAF.
-- Exposition publique de l'application volontairement vulnérable.
+Pour chaque règle documentée, préciser son identifiant réel, le comportement détecté, l'action appliquée et, le cas échéant, les exclusions ou ajustements réalisés.
 
 ## 📌 Avancement
 
