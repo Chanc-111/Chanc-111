@@ -1,4 +1,26 @@
 flowchart LR
-  C["Client<br/>VLAN utilisateur"] -->|"Requête HTTP(S)"| SW["Switch<br/>VLAN utilisateurs<br/>Lien trunk vers le pare-feu"]
-  SW -->|"Trunk 802.1Q"| FW["Stormshield SNS<br/>Routage et filtrage"]
-  FW -->|"HTTP(S) vers l'application"| APP["Serveur Web<br/>VLAN serveurs<br/>192.168.20.0/24"]
+  subgraph USERS["RÉSEAU UTILISATEURS"]
+    direction TB
+    C(["💻 Client"])
+    SW["🔀 Switch<br/>VLAN utilisateurs"]
+    C -->|"Requête HTTP(S)"| SW
+  end
+  subgraph SECURITY["CONTRÔLE RÉSEAU"]
+    direction TB
+    FW["🛡️ Stormshield SNS<br/>Routage inter-zones<br/>Filtrage réseau"]
+  end
+  subgraph SERVERS["VLAN SERVEURS · 192.168.20.0/24"]
+    direction TB
+    APP["🖥️ Serveur Web<br/>Application"]
+  end
+  SW -->|"Trunk 802.1Q"| FW
+  FW -->|"HTTP(S) autorisé"| APP
+  classDef client fill:#e8f1ff,stroke:#3973ac,color:#142b45,stroke-width:1.5px
+  classDef network fill:#eef2f7,stroke:#64748b,color:#1e293b,stroke-width:1.5px
+  classDef server fill:#e9f7ef,stroke:#38845b,color:#173d29,stroke-width:1.5px
+  class C client
+  class SW,FW network
+  class APP server
+  style USERS fill:#f4f8ff,stroke:#8aadd6,stroke-width:1px
+  style SECURITY fill:#f7f8fa,stroke:#a1aab5,stroke-width:1px
+  style SERVERS fill:#f1faf4,stroke:#8ab99b,stroke-width:1px
