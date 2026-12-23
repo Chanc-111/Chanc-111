@@ -1,6 +1,7 @@
-flowchart TB
-  C["Clients des VLAN internes"] --> SW["Switch — trunk 802.1Q"]
-  SW --> FW["Stormshield SNS<br/>Routage et filtrage"]
-  FW -->|"HTTPS / TCP 443"| WAF["DMZ — 10.0.30.0/24<br/>VM WAF : 10.0.30.10<br/>NGINX + ModSecurity v3 + OWASP CRS"]
-  WAF -->|"HTTP / TCP 3000"| APP["VLAN serveurs — 192.168.20.0/24<br/>VM Juice Shop : 192.168.20.40"]
-  C -.->|"Accès direct interdit"| APP
+flowchart LR
+  C["Client<br/>VLAN utilisateur"] -->|"HTTPS"| SW["Switch<br/>VLAN utilisateurs<br/>Trunk 802.1Q"]
+  SW -->|"Trunk"| FW1["Stormshield SNS<br/>Routage et filtrage"]
+  FW1 -->|"HTTPS / TCP 443"| WAF["WAF en DMZ<br/>10.0.30.10<br/>NGINX + ModSecurity + CRS"]
+  WAF -->|"HTTP / TCP 3000"| FW2["Stormshield SNS<br/>Contrôle du flux DMZ → serveurs"]
+  FW2 -->|"HTTP / TCP 3000"| APP["Juice Shop<br/>VLAN serveurs<br/>192.168.20.40"]
+  C -.->|"Accès direct bloqué"| APP
