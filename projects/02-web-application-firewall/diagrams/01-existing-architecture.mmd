@@ -1,5 +1,4 @@
-flowchart TB
-  C["Clients des VLAN internes"] --> SW["Switch — trunk 802.1Q"]
-  SW --> FW["Stormshield SNS"]
-  FW --> APP["VLAN serveurs<br/>192.168.20.0/24<br/>Application Web"]
-  N["Aucun WAF dédié : accès direct à l'application"] -.-> APP
+flowchart LR
+  C["Client<br/>VLAN utilisateur"] -->|"Requête HTTP(S)"| SW["Switch<br/>VLAN utilisateurs<br/>Lien trunk vers le pare-feu"]
+  SW -->|"Trunk 802.1Q"| FW["Stormshield SNS<br/>Routage et filtrage"]
+  FW -->|"HTTP(S) vers l'application"| APP["Serveur Web<br/>VLAN serveurs<br/>192.168.20.0/24"]
