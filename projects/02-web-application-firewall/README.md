@@ -2,7 +2,7 @@
 
 ## 🎯 Contexte et objectif
 
-Une application Web hébergée dans le réseau serveurs doit être protégée contre les requêtes HTTP(S) malveillantes. Dans l'architecture initiale, les clients peuvent joindre directement l'application, sans inspection dédiée des requêtes au niveau applicatif.
+Le projet porte sur la protection d'une application Web conçue pour être accessible à ses utilisateurs, qu'ils se trouvent sur le réseau local ou sur Internet. Pour le laboratoire, l'application reste hébergée localement dans le VLAN serveurs et les essais sont réalisés depuis un client du LAN. Dans l'architecture initiale, le client accède directement à l'application, sans inspection dédiée des requêtes au niveau applicatif.
 
 L'objectif est de concevoir puis de déployer une architecture dans laquelle un Web Application Firewall (WAF) inspecte les requêtes avant leur transmission à l'application.
 
@@ -10,7 +10,7 @@ Le laboratoire s'appuie sur **OWASP Juice Shop**, une application volontairement
 
 ## 🧱 Architecture existante — état de référence
 
-L'application Juice Shop est hébergée dans le VLAN serveurs (192.168.20.0/24). Les clients des VLAN internes peuvent accéder directement à l'application au travers du Stormshield. Aucun WAF ne s'interpose entre les clients et le serveur applicatif.
+L'application Juice Shop est hébergée dans le VLAN serveurs (192.168.20.0/24). Dans le laboratoire, un client du LAN y accède au travers du Stormshield. Le modèle étudié reste celui d'un site Web pouvant recevoir des requêtes de clients provenant de différents réseaux, notamment d'Internet. Aucun WAF ne s'interpose entre les clients et le serveur applicatif.
 
 - Le Stormshield assure le routage et le filtrage entre les réseaux.
 - Le serveur applicatif est situé dans le VLAN serveurs.
@@ -30,11 +30,11 @@ flowchart LR
 
 ## 🏗️ Architecture cible — principes
 
-La cible introduit un WAF dans la DMZ du Stormshield, tandis que Juice Shop reste hébergé dans le VLAN serveurs.
+La cible introduit un WAF dans la DMZ du Stormshield, tandis que Juice Shop reste hébergé dans le VLAN serveurs. Le WAF devient le point d'entrée HTTP(S) de l'application : les requêtes des clients lui sont adressées, puis seules les requêtes autorisées sont transmises au serveur applicatif.
 
 1. **Inspection applicative :** les requêtes HTTP(S) des clients sont dirigées vers le WAF, qui les inspecte avant de les transmettre à l'application.
 2. **Séparation des zones :** le WAF est placé dans la DMZ (10.0.30.0/24) ; Juice Shop reste dans le VLAN serveurs (192.168.20.0/24).
-3. **Contrôle des flux :** le Stormshield autorise le flux HTTPS des clients vers le WAF et le flux applicatif du WAF vers Juice Shop. L'accès direct des clients à Juice Shop est interdit.
+3. **Protection de l'origine :** le serveur Juice Shop ne doit pas être directement accessible aux clients ; les requêtes applicatives doivent passer par le WAF.
 4. **Détection et blocage :** ModSecurity, associé à l'OWASP Core Rule Set (CRS), inspecte les requêtes et applique les règles configurées.
 5. **Traçabilité :** les événements WAF sont journalisés afin de faciliter l'analyse des requêtes bloquées, des alertes et des faux positifs.
 
@@ -73,18 +73,6 @@ Le WAF sera installé directement sur sa VM. Juice Shop sera déployé dans un c
 
 La passerelle du serveur Juice Shop reste celle déjà configurée pour le VLAN serveurs. Les adresses et règles seront vérifiées avant le déploiement.
 
-## 🔐 Politique de flux cible
-
-| Source | Destination | Service | Décision |
-|---|---|---|---|
-| VLAN utilisateurs autorisés | WAF (DMZ) | HTTPS / TCP 443 | Autoriser |
-| WAF (DMZ) | Juice Shop | TCP 3000 | Autoriser |
-| VLAN utilisateurs | Juice Shop | TCP 3000 | Refuser |
-| Autres zones | WAF | Selon le besoin | Refuser par défaut |
-| Réseau d'administration | VM WAF et VM applicative | SSH / TCP 22 | Autoriser selon les règles d'administration |
-
-Le port applicatif et les règles exactes seront confirmés pendant la mise en œuvre. Le serveur Juice Shop ne devra pas publier son port applicatif à destination des réseaux utilisateurs.
-
 ## 🧪 Plan de validation prévisionnel
 
 | ID | Test | Résultat attendu |
@@ -93,7 +81,7 @@ Le port applicatif et les règles exactes seront confirmés pendant la mise en �
 | WAF-02 | Tentative d'injection SQL dirigée vers le WAF | Requête détectée puis bloquée en mode prévention |
 | WAF-03 | Tentative de XSS dirigée vers le WAF | Requête détectée puis bloquée en mode prévention |
 | WAF-04 | Requête légitime susceptible de déclencher une règle CRS | Faux positif identifié et traité sans désactiver inutilement la protection |
-| WAF-05 | Tentative d'accès direct à Juice Shop depuis le VLAN utilisateur | Connexion refusée par le filtrage réseau |
+| WAF-05 | Tentative d'accès direct au serveur Juice Shop en contournant le WAF | Connexion refusée ; l'origine n'est pas directement accessible au client |
 | WAF-06 | Analyse des journaux après les tests | Règles déclenchées, requêtes et décisions identifiables |
 
 La validation sera menée progressivement : observation du fonctionnement de l'application, activation du WAF en mode détection, analyse des événements, ajustement des règles, puis passage en mode blocage. Les tests offensifs seront limités à l'application du laboratoire.
@@ -119,4 +107,4 @@ Pour chaque règle ajoutée ou modifiée, documenter son identifiant, le type de
 
 ## 📌 Avancement
 
-**Projet cadré — déploiement à réaliser.** Les architectures de référence et cible, le plan d'adressage prévisionnel, les principes de filtrage et les livrables sont définis. La mise en œuvre et les tests restent à effectuer.
+**Projet cadré — déploiement à réaliser.** Les architectures de référence et cible, le plan d'adressage prévisionnel et les principes de protection applicative sont définis. La mise en œuvre et les tests restent à effectuer.
