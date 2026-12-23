@@ -1,0 +1,5 @@
+flowchart TB
+  C["Clients des VLAN internes"] --> SW["Switch — trunk 802.1Q"]
+  SW --> FW["Stormshield SNS"]
+  FW --> APP["VLAN serveurs<br/>192.168.20.0/24<br/>Application Web"]
+  N["Aucun WAF dédié : accès direct à l'application"] -.-> APP
