@@ -16,7 +16,10 @@ L'application Juice Shop est hébergée dans le VLAN serveurs (192.168.20.0/24).
 - Le serveur applicatif est situé dans le VLAN serveurs.
 - Les requêtes HTTP(S) à destination de l'application ne font pas l'objet d'une inspection par un WAF dédié.
 
-[Voir le schéma de l'architecture existante](diagrams/01-existing-architecture.mmd)
+```mermaid
+flowchart LR
+  C["Client"] -->|"Requêtes HTTP / HTTPS"| S["Serveur Web<br/>OWASP Juice Shop"]
+```
 
 ## 🔎 Limites identifiées
 
@@ -35,7 +38,13 @@ La cible introduit un WAF dans la DMZ du Stormshield, tandis que Juice Shop rest
 4. **Détection et blocage :** ModSecurity, associé à l'OWASP Core Rule Set (CRS), inspecte les requêtes et applique les règles configurées.
 5. **Traçabilité :** les événements WAF sont journalisés afin de faciliter l'analyse des requêtes bloquées, des alertes et des faux positifs.
 
-[Voir le schéma de l'architecture cible](diagrams/02-target-architecture.mmd)
+```mermaid
+flowchart LR
+  C["Client"] -->|"Requêtes HTTP / HTTPS"| W["WAF<br/>NGINX + ModSecurity<br/>OWASP CRS"]
+  W -->|"Requêtes légitimes"| S["Serveur Web<br/>OWASP Juice Shop"]
+  A["Attaques Web<br/>SQLi · XSS · requêtes malveillantes"] -.->|"Détection / blocage"| W
+  W -.->|"Requêtes bloquées"| B["⛔ Rejet"]
+```
 
 ## 🧰 Technologies et environnement
 
