@@ -24,7 +24,8 @@ Chaque dossier contient la présentation du projet, sa documentation et ses sch�
 | # | Projet | Description | Statut |
 |---|---|---|---|
 | 01 | 🛡️ [**Architecture Zero Trust**](./projects/01-zero-trust-architecture/README.md) | Conception et mise en œuvre d'un laboratoire Zero Trust : accès ZTNA, contrôle des terminaux et segmentation réseau dans un SI local. | 🟢 Terminé |
-| 02 | 📱 **Gestion des terminaux et des applications mobiles (MDM/MAM)** | Étude et mise en œuvre de politiques de gestion et de sécurisation des terminaux et applications mobiles avec Microsoft Intune. | 🟡 À venir |
+| 02 | 🛡️ [**Protection applicative Web (WAF)**](./projects/02-web-application-firewall/README.md) | Conception d'une architecture de protection applicative avec NGINX, ModSecurity et OWASP CRS ; déploiement sur un laboratoire EVE-NG avec Juice Shop. | 🟡 Cadré — à réaliser |
+| 03 | 📱 **Gestion des terminaux et des applications mobiles (MDM/MAM)** | Étude et mise en œuvre de politiques de gestion et de sécurisation des terminaux et applications mobiles avec Microsoft Intune. | 🟡 À venir |
 
 ## 🧰 Environnement technique
 
