@@ -1,36 +1,5 @@
 flowchart LR
-  subgraph USERS["RÉSEAU UTILISATEURS"]
-    direction TB
-    C(["💻 Client"])
-    SW["🔀 Switch<br/>VLAN utilisateurs"]
-    C -->|"HTTPS · 443"| SW
-  end
-  subgraph FWZONE["PARE-FEU PÉRIMÉTRIQUE"]
-    direction TB
-    FW["🛡️ Stormshield SNS<br/>Filtrage des flux inter-zones"]
-  end
-  subgraph DMZ["DMZ · 10.0.30.0/24"]
-    direction TB
-    WAF["🧱 WAF · 10.0.30.10<br/>NGINX<br/>ModSecurity v3 + OWASP CRS"]
-  end
-  subgraph APPZONE["VLAN SERVEURS · 192.168.20.0/24"]
-    direction TB
-    APP["🖥️ Juice Shop<br/>192.168.20.40<br/>TCP 3000"]
-  end
-  SW -->|"Trunk 802.1Q"| FW
-  FW -->|"HTTPS · 443"| WAF
-  WAF -->|"HTTP · 3000<br/>via Stormshield"| FW
-  FW -->|"HTTP · 3000"| APP
-  C -.->|"⛔ Accès direct interdit"| APP
-  classDef client fill:#e8f1ff,stroke:#3973ac,color:#142b45,stroke-width:1.5px
-  classDef network fill:#eef2f7,stroke:#64748b,color:#1e293b,stroke-width:1.5px
-  classDef waf fill:#fff4df,stroke:#c58a27,color:#573a0b,stroke-width:2px
-  classDef server fill:#e9f7ef,stroke:#38845b,color:#173d29,stroke-width:1.5px
-  class C client
-  class SW,FW network
-  class WAF waf
-  class APP server
-  style USERS fill:#f4f8ff,stroke:#8aadd6,stroke-width:1px
-  style FWZONE fill:#f7f8fa,stroke:#a1aab5,stroke-width:1px
-  style DMZ fill:#fffaf0,stroke:#d9ad5a,stroke-width:1px
-  style APPZONE fill:#f1faf4,stroke:#8ab99b,stroke-width:1px
+  C["Client"] -->|"Requêtes HTTP / HTTPS"| W["WAF<br/>NGINX + ModSecurity<br/>OWASP CRS"]
+  W -->|"Requêtes légitimes"| S["Serveur Web<br/>OWASP Juice Shop"]
+  A["Attaques Web<br/>SQLi · XSS · requêtes malveillantes"] -.->|"Détection / blocage"| W
+  W -.->|"Requêtes bloquées"| B["⛔ Rejet"]
