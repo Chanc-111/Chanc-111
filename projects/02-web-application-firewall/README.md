@@ -98,4 +98,4 @@ Pour chaque règle documentée, préciser son identifiant réel, le comportement
 
 ## 📌 Avancement
 
-**Projet cadré — déploiement à réaliser.** Les architectures de référence et cible, le plan d'adressage prévisionnel et les principes de protection applicative sont définis. La mise en œuvre et les tests restent à effectuer.
+**Projet en cours.** Les architectures de référence et cible, le plan d'adressage prévisionnel et les principes de protection applicative sont définis. La mise en œuvre et les tests restent à effectuer.
