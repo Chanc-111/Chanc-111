@@ -28,12 +28,14 @@ flowchart LR
   end
 ```
 
-## 🔎 Limites identifiées
+## 🔎 Limites de l'architecture initiale
 
-- Les requêtes HTTP(S) atteignent directement le serveur applicatif sans couche dédiée d'inspection applicative.
-- Les règles de filtrage réseau ne remplacent pas l'analyse du contenu et du comportement des requêtes HTTP.
-- L'application ne bénéficie pas d'un point de contrôle centralisé permettant de détecter et bloquer les requêtes correspondant à des signatures d'attaques Web.
-- La journalisation et l'analyse des événements propres à la protection applicative ne sont pas centralisées au niveau d'un WAF.
+- **Absence d'inspection HTTP dédiée :** les requêtes sont transmises à Juice Shop sans analyse spécialisée de leur contenu, de leurs paramètres ou de leurs en-têtes.
+- **Absence de détection des attaques Web au niveau applicatif :** aucune couche ne confronte les requêtes aux signatures et mécanismes de détection dédiés aux attaques telles que les injections SQL, les XSS ou les tentatives de traversée de répertoires.
+- **Absence de visibilité sur les requêtes suspectes :** les événements liés aux attaques applicatives ne sont pas identifiés et consignés par un moteur WAF ; il est donc difficile d'analyser les règles qui auraient pu correspondre à une requête.
+- **Absence de mécanisme de prévention applicative :** aucune décision centralisée ne permet de laisser passer une requête légitime ou de rejeter une requête identifiée comme malveillante avant qu'elle n'atteigne l'application.
+
+Le laboratoire vise précisément à apporter cette couche d'inspection, à observer les détections et les scores d'anomalie, puis à activer le blocage après analyse du comportement des règles et des éventuels faux positifs.
 
 ## 🏗️ Architecture cible — principes
 
@@ -52,8 +54,6 @@ flowchart LR
   A["Attaques Web<br/>SQLi · XSS · requêtes malveillantes"] -.->|"Détection / blocage"| W
   W -.->|"Requêtes bloquées"| B["⛔ Rejet"]
 ```
-
-## 🧰 Technologies et environnement
 
 ## 🧰 Technologies et environnement
 
@@ -98,13 +98,13 @@ Le moteur est actuellement en mode détection seule. Les requêtes suspectes peu
 | ID | Test | Résultat attendu |
 |---|---|---|
 | WAF-01 | Accès légitime à Juice Shop via le WAF en HTTPS | Application accessible |
-| WAF-02 | Tentative d'injection SQL dirigée vers le WAF | Requête détectée puis bloquée en mode prévention |
-| WAF-03 | Tentative de XSS dirigée vers le WAF | Requête détectée puis bloquée en mode prévention |
+| WAF-02 | Tentative d'injection SQL dirigée vers le WAF | Phase détection : règle et score identifiés dans les journaux ; phase blocage : requête rejetée |
+| WAF-03 | Tentative de XSS dirigée vers le WAF | Phase détection : règle et score identifiés dans les journaux ; phase blocage : requête rejetée |
 | WAF-04 | Requête légitime susceptible de déclencher une règle CRS | Faux positif identifié et traité sans désactiver inutilement la protection |
 | WAF-05 | Tentative d'accès direct au serveur Juice Shop en contournant le WAF | Connexion refusée ; l'origine n'est pas directement accessible au client |
 | WAF-06 | Analyse des journaux après les tests | Règles déclenchées, requêtes et décisions identifiables |
 
-La validation sera menée progressivement : observation du fonctionnement de l'application, activation du WAF en mode détection, analyse des événements, ajustement des règles, puis passage en mode blocage. Les tests offensifs seront limités à l'application du laboratoire.
+La validation sera menée en deux phases distinctes. D'abord, le mode détection seule permettra de lancer les tests, d'identifier les règles déclenchées, d'étudier les scores d'anomalie et de repérer les faux positifs sans interrompre les requêtes. Ensuite, après analyse et ajustement, le moteur sera placé en mode blocage afin de vérifier le rejet des requêtes malveillantes tout en préservant les accès légitimes. Les tests offensifs seront limités à l'application du laboratoire.
 
 
 ## 📌 Avancement
