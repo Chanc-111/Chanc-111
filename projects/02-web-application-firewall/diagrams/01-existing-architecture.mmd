@@ -1,2 +1,9 @@
 flowchart LR
-  C["Client"] -->|"Requêtes HTTP / HTTPS"| S["Serveur Web<br/>OWASP Juice Shop"]
+  C["Client LAN"] -->|"HTTP · TCP 3000"| FW["Stormshield SNS"]
+  FW -->|"HTTP · TCP 3000"| VM
+  subgraph HOST["VM Debian · VLAN serveurs · Docker Engine"]
+    direction TB
+    VM["Interface réseau de la VM"]
+    JS["Conteneur OWASP Juice Shop<br/>TCP 3000"]
+    VM --> JS
+  end
