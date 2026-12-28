@@ -102,12 +102,11 @@ Le moteur est actuellement en mode détection seule. Les requêtes suspectes peu
 
 | ID | Test | Résultat attendu |
 |---|---|---|
-| WAF-01 | Accès légitime à Juice Shop via le WAF en HTTPS | Application accessible |
-| WAF-02 | Tentative d'injection SQL dirigée vers le WAF | Phase détection : règle et score identifiés dans les journaux ; phase blocage : requête rejetée |
-| WAF-03 | Tentative de XSS dirigée vers le WAF | Phase détection : règle et score identifiés dans les journaux ; phase blocage : requête rejetée |
-| WAF-04 | Requête légitime susceptible de déclencher une règle CRS | Faux positif identifié et traité sans désactiver inutilement la protection |
-| WAF-05 | Tentative d'accès direct au serveur Juice Shop en contournant le WAF | Connexion refusée ; l'origine n'est pas directement accessible au client |
-| WAF-06 | Analyse des journaux après les tests | Règles déclenchées, requêtes et décisions identifiables |
+| WAF-01 | Tentative d'injection SQL dirigée vers le WAF | Phase détection : règle et score identifiés dans les journaux ; phase blocage : requête rejetée |
+| WAF-02 | Tentative de XSS dirigée vers le WAF | Phase détection : règle et score identifiés dans les journaux ; phase blocage : requête rejetée |
+| WAF-03 | Requête légitime susceptible de déclencher une règle CRS | Faux positif identifié et traité sans désactiver inutilement la protection |
+| WAF-04 | Tentative d'accès direct au serveur Juice Shop en contournant le WAF | Connexion refusée ; l'origine n'est pas directement accessible au client |
+| WAF-05 | Analyse des journaux après les tests | Règles déclenchées, requêtes et décisions identifiables |
 
 La validation sera menée en deux phases distinctes. D'abord, le mode détection seule permettra de lancer les tests, d'identifier les règles déclenchées, d'étudier les scores d'anomalie et de repérer les faux positifs sans interrompre les requêtes. Ensuite, après analyse et ajustement, le moteur sera placé en mode blocage afin de vérifier le rejet des requêtes malveillantes tout en préservant les accès légitimes. Les tests offensifs seront limités à l'application du laboratoire.
 
