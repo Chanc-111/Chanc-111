@@ -2,7 +2,7 @@
 
 ## 🎯 Contexte et objectif
 
-Le projet porte sur la protection d'une application Web conçue pour être accessible à ses utilisateurs, qu'ils se trouvent sur le réseau local ou sur Internet. Pour le laboratoire, l'application reste hébergée localement dans le VLAN serveurs et les essais sont réalisés depuis un client du LAN. Dans l'architecture initiale, le client accède directement à l'application, sans inspection dédiée des requêtes au niveau applicatif.
+Le projet porte sur la protection d'une application Web conçue pour être accessible à ses utilisateurs, qu'ils se trouvent sur le réseau local ou sur Internet. Pour le laboratoire, l'application est hébergée sur une VM Debian dans EVE-NG et les essais sont réalisés depuis un client du LAN. Dans l'architecture initiale, le client accède directement à l'application, sans inspection dédiée des requêtes au niveau applicatif.
 
 L'objectif est de concevoir puis de déployer une architecture dans laquelle un Web Application Firewall (WAF) inspecte les requêtes avant leur transmission à l'application.
 
@@ -30,11 +30,11 @@ flowchart LR
 
 ## 🏗️ Architecture cible — principes
 
-La cible introduit un WAF dans la DMZ du Stormshield, tandis que Juice Shop reste hébergé dans le VLAN serveurs. Le WAF devient le point d'entrée HTTP(S) de l'application : les requêtes des clients lui sont adressées, puis seules les requêtes autorisées sont transmises au serveur applicatif.
+La cible introduit une couche WAF devant Juice Shop. Dans le laboratoire actuellement déployé, les deux services fonctionnent sous forme de conteneurs Docker distincts sur une même VM Debian intégrée à EVE-NG. Le conteneur WAF constitue le point d'entrée HTTP(S) ; il transmet au conteneur Juice Shop les requêtes qu'il laisse passer.
 
 1. **Inspection applicative :** les requêtes HTTP(S) des clients sont dirigées vers le WAF, qui les inspecte avant de les transmettre à l'application.
-2. **Séparation des zones :** le WAF est placé dans la DMZ (10.0.30.0/24) ; Juice Shop reste dans le VLAN serveurs (192.168.20.0/24).
-3. **Protection de l'origine :** le serveur Juice Shop ne doit pas être directement accessible aux clients ; les requêtes applicatives doivent passer par le WAF.
+2. **Séparation des composants :** NGINX/ModSecurity/CRS et Juice Shop sont exécutés dans deux conteneurs distincts, reliés par le réseau Docker.
+3. **Protection de l'origine :** le port applicatif de Juice Shop n'est pas publié sur l'hôte ; les requêtes applicatives passent par le reverse proxy WAF.
 4. **Détection et blocage :** ModSecurity, associé à l'OWASP Core Rule Set (CRS), inspecte les requêtes et applique les règles configurées.
 5. **Traçabilité :** les événements WAF sont journalisés afin de faciliter l'analyse des requêtes bloquées, des alertes et des faux positifs.
 
@@ -48,30 +48,43 @@ flowchart LR
 
 ## 🧰 Technologies et environnement
 
+## 🧰 Technologies et environnement
+
 | Fonction | Technologie | Rôle |
 |---|---|---|
-| Pare-feu et segmentation | Stormshield SNS | Routage et filtrage entre réseaux internes, DMZ et VLAN serveurs |
-| Émulation réseau | EVE-NG | Intégration des VM dans la topologie du laboratoire |
-| Système du WAF | Debian 13 | Hébergement des composants WAF |
-| Reverse proxy | NGINX | Point d'entrée HTTP(S) et proxy vers l'application |
-| Moteur WAF | ModSecurity v3 | Inspection et filtrage des requêtes HTTP |
-| Jeu de règles | OWASP Core Rule Set (CRS) | Détection des attaques Web courantes |
-| Serveur applicatif | Debian 13 | Hébergement de Juice Shop |
-| Application de test | OWASP Juice Shop | Cible de validation volontairement vulnérable |
-| Conteneurisation applicative | Docker Engine | Déploiement de Juice Shop |
-| Client de test | Linux | Navigation et génération de requêtes de test |
+| Émulation réseau | EVE-NG | Hébergement de la VM Debian dans le laboratoire |
+| Système hôte | Debian | Machine virtuelle qui héberge Docker Engine |
+| Conteneur WAF | `owasp/modsecurity-crs:4.25-nginx-lts` | Image intégrant NGINX, ModSecurity v3 et OWASP CRS |
+| Reverse proxy | NGINX | Point d'entrée HTTP et transfert des requêtes vers Juice Shop |
+| Moteur WAF | ModSecurity v3 | Inspection des requêtes HTTP |
+| Jeu de règles | OWASP Core Rule Set 4.25 | Détection des attaques Web courantes |
+| Conteneur applicatif | `bkimminich/juice-shop:latest` | Application Web volontairement vulnérable |
+| Orchestration | Docker Compose | Définition et démarrage des deux conteneurs |
+| Client de test | Linux | Navigation et génération de requêtes HTTP |
 
-Le WAF sera installé directement sur sa VM. Juice Shop sera déployé dans un conteneur Docker sur une VM distincte.
+Les deux conteneurs sont déployés sur la même VM Debian. Ils communiquent via le réseau Docker : le WAF utilise le nom de service `juice-shop` et le port applicatif 3000 comme backend.
 
-## 🌐 Plan d'adressage prévisionnel
+## 🔌 Publication des ports et configuration actuelle
 
-| Équipement | Zone | Adresse |
+| Élément | Valeur | Signification |
 |---|---|---|
-| Interface DMZ du Stormshield | DMZ | 10.0.30.1/24 |
-| VM WAF | DMZ | 10.0.30.10/24 |
-| VM Juice Shop | VLAN serveurs | 192.168.20.40/24 |
+| Port publié sur l'hôte | TCP 3000 | Port d'accès depuis le client LAN |
+| Port du conteneur WAF | TCP 8080 | Port d'écoute NGINX dans le conteneur |
+| Backend du WAF | `http://juice-shop:3000` | Destination du reverse proxy sur le réseau Docker |
+| Port du conteneur Juice Shop | TCP 3000 | Port applicatif interne, non publié dans le Compose fourni |
 
-La passerelle du serveur Juice Shop reste celle déjà configurée pour le VLAN serveurs. Les adresses et règles seront vérifiées avant le déploiement.
+La directive Docker `3000:8080` publie le port 8080 du conteneur WAF sur le port 3000 de la VM Debian. Le port 3000 de Juice Shop reste accessible au WAF sur le réseau Docker.
+
+## ⚙️ État actuel de ModSecurity
+
+| Paramètre | Valeur | Effet |
+|---|---|---|
+| `MODSEC_RULE_ENGINE` | `DetectionOnly` | Inspecte et journalise sans bloquer les requêtes |
+| `MODSEC_AUDIT_ENGINE` | `RelevantOnly` | Journalise les transactions considérées comme pertinentes |
+| `BLOCKING_PARANOIA` | `1` | Niveau de paranoïa utilisé pour le blocage |
+| `DETECTION_PARANOIA` | `2` | Niveau de paranoïa utilisé pour la détection |
+
+Le moteur est actuellement en mode détection seule. Les requêtes suspectes peuvent être journalisées, mais ne sont pas encore bloquées par ModSecurity.
 
 ## 🧪 Plan de validation prévisionnel
 
@@ -89,4 +102,4 @@ La validation sera menée progressivement : observation du fonctionnement de l'a
 
 ## 📌 Avancement
 
-**Projet en cours.** Les architectures de référence et cible, le plan d'adressage prévisionnel et les principes de protection applicative sont définis. La mise en œuvre et les tests restent à effectuer.
+**Projet en cours.** Les deux conteneurs Docker sont déployés sur une même VM Debian dans EVE-NG. Le WAF est configuré en mode détection seule ; l'analyse des journaux, les essais de détection et les ajustements de règles restent à poursuivre.
