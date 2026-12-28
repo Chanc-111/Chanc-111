@@ -1,5 +1,10 @@
 flowchart LR
-  C["Client"] -->|"Requêtes HTTP / HTTPS"| W["WAF<br/>NGINX + ModSecurity<br/>OWASP CRS"]
-  W -->|"Requêtes légitimes"| S["Serveur Web<br/>OWASP Juice Shop"]
-  A["Attaques Web<br/>SQLi · XSS · requêtes malveillantes"] -.->|"Détection / blocage"| W
-  W -.->|"Requêtes bloquées"| B["⛔ Rejet"]
+  C["Client LAN / Internet"] -->|"Requêtes HTTP"| W
+  subgraph VM["VM Debian · EVE-NG · Docker Engine"]
+    direction LR
+    W["Conteneur WAF<br/>NGINX + ModSecurity v3<br/>OWASP CRS 4.25"]
+    J["Conteneur applicatif<br/>OWASP Juice Shop"]
+    W -->|"Réseau Docker<br/>http://juice-shop:3000"| J
+  end
+  A["SQLi · XSS · Path Traversal<br/>et autres requêtes suspectes"] -.->|"Inspection"| W
+  W -.->|"Détection / journalisation<br/>Mode DetectionOnly"| L["Journaux d'audit"]
