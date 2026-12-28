@@ -7,4 +7,4 @@ flowchart LR
     W -->|"Réseau Docker<br/>http://juice-shop:3000"| J
   end
   A["SQLi · XSS · Path Traversal<br/>et autres requêtes suspectes"] -.->|"Inspection"| W
-  W -.->|"Détection / journalisation<br/>Mode DetectionOnly"| L["Journaux d'audit"]
+  W -.->|"Événements et règles déclenchées"| L["Journaux d'audit"]
