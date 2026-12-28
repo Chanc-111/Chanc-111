@@ -10,15 +10,22 @@ Le laboratoire s'appuie sur **OWASP Juice Shop**, une application volontairement
 
 ## 🧱 Architecture existante — état de référence
 
-L'application Juice Shop est hébergée dans le VLAN serveurs (192.168.20.0/24). Dans le laboratoire, un client du LAN y accède au travers du Stormshield. Le modèle étudié reste celui d'un site Web pouvant recevoir des requêtes de clients provenant de différents réseaux, notamment d'Internet. Aucun WAF ne s'interpose entre les clients et le serveur applicatif.
+L'application Juice Shop est hébergée dans un conteneur Docker sur une VM Debian située dans le VLAN serveurs (192.168.20.0/24). Dans le laboratoire, un client du LAN accède directement à l'application au travers du Stormshield, sur le port applicatif publié par la VM. Le modèle étudié reste celui d'un site Web pouvant recevoir des requêtes de clients provenant de différents réseaux, notamment d'Internet. Aucun WAF ne s'interpose entre les clients et l'application.
 
-- Le Stormshield assure le routage et le filtrage entre les réseaux.
-- Le serveur applicatif est situé dans le VLAN serveurs.
-- Les requêtes HTTP(S) à destination de l'application ne font pas l'objet d'une inspection par un WAF dédié.
+- Le Stormshield assure le routage et le filtrage réseau.
+- La VM Debian héberge Docker Engine et le conteneur OWASP Juice Shop.
+- Les requêtes HTTP atteignent directement Juice Shop, sans inspection par un WAF dédié.
 
 ```mermaid
 flowchart LR
-  C["Client"] -->|"Requêtes HTTP / HTTPS"| S["Serveur Web<br/>OWASP Juice Shop"]
+  C["Client LAN"] -->|"HTTP · TCP 3000"| FW["Stormshield SNS"]
+  FW -->|"HTTP · TCP 3000"| VM
+  subgraph HOST["VM Debian · VLAN serveurs · Docker Engine"]
+    direction TB
+    VM["Interface réseau de la VM"]
+    JS["Conteneur OWASP Juice Shop<br/>TCP 3000"]
+    VM --> JS
+  end
 ```
 
 ## 🔎 Limites identifiées
